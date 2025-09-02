@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
+import logoImage from './assets/logo.png';
 import LoginScreen from './src/screens/LoginScreen';
 import OTPVerificationScreen from './src/screens/OTPVerificationScreen';
 import PhoneVerifiedScreen from './src/screens/PhoneVerifiedScreen';
@@ -209,7 +210,7 @@ function App(): React.JSX.Element {
         {/* Logo Section */}
         <View style={styles.logoContainer}>
           <Image 
-            source={require('./assets/logo.png')} 
+            source={logoImage} 
             style={styles.logoImage}
             resizeMode="contain"
           />
@@ -242,6 +243,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f5f5f5',
+    minHeight: height, // Ensure full screen height
   },
   body: {
     flex: 1,

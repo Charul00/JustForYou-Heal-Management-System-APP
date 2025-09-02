@@ -8,7 +8,11 @@ import {
   TouchableOpacity,
   TextInput,
   Image,
+  Dimensions,
 } from 'react-native';
+import heartLogoImage from '../../assets/heart_logo.png';
+
+const {height: screenHeight} = Dimensions.get('window');
 
 interface LoginScreenProps {
   onBack: () => void;
@@ -59,7 +63,7 @@ function LoginScreen({onBack, onCreateAccount, onLoginPress}: LoginScreenProps):
         </TouchableOpacity>
         <View style={styles.headerTitle}>
           <Image 
-            source={require('../../assets/heart_logo.png')} 
+            source={heartLogoImage} 
             style={styles.heartIcon}
             resizeMode="contain"
           />
@@ -124,6 +128,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#ffffff',
+    minHeight: screenHeight, // Ensure full screen height
   },
   header: {
     flexDirection: 'row',

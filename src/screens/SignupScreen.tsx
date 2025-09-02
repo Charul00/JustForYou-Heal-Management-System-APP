@@ -10,7 +10,11 @@ import {
   Image,
   ScrollView,
   Alert,
+  Dimensions,
 } from 'react-native';
+import heartLogoImage from '../../assets/heart_logo.png';
+
+const {height: screenHeight} = Dimensions.get('window');
 
 interface SignupScreenProps {
   onBack: () => void;
@@ -127,7 +131,7 @@ function SignupScreen({onBack, onSignIn, onCreateAccount}: SignupScreenProps): R
         </TouchableOpacity>
         <View style={styles.headerTitle}>
           <Image 
-            source={require('../../assets/heart_logo.png')} 
+            source={heartLogoImage} 
             style={styles.heartIcon}
             resizeMode="contain"
           />
@@ -251,6 +255,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#ffffff',
+    minHeight: screenHeight, // Ensure full screen height
   },
   header: {
     flexDirection: 'row',
